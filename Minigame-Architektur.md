@@ -12,7 +12,7 @@ Um direkte Kopplung zwischen Szenen und verschiedensten Systemen zu meiden, wird
 Dafür werden Eventchannel in `Assets/Scripts/Events/Channels` implementiert, und können dann für spezifische Events als Asset instantiiert werden.
 
 Zum Beispiel: `VoidEventChannelSO` implementiert einen Eventchannel für Events ohne Parameter. Eine instantiierung davon ist `Assets/Events/MinigameUIExitEvent_Channel`. Das Minigame UI feuert ein Event in diesem Channel, wenn der 'X' Button geklickt wird.  
-Ein anderes System, zum Beipsiel der `MinigameSceneLoader` kann dann mit einem `VoidEventListener` Komponent auf den `MinigameUIExitEvent_Channel` hören, und darauf reagieren. In diesem Fall damit, dass er die geladene Minigame Szene entlädt.
+Ein anderes System, zum Beispiel der `MinigameSceneLoader` kann dann mit einem `VoidEventListener` Komponent auf den `MinigameUIExitEvent_Channel` hören, und darauf reagieren. In diesem Fall damit, dass er die geladene Minigame Szene entlädt.
 
 ### Liste der Events
 | Event | Beschreibung | Channel | Quelle | Konsumenten |
