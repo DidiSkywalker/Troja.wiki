@@ -8,8 +8,7 @@ Es sollen verschiedene Minigames möglich sein, pro Gebäude/Distrikt spezifisch
 Minigames werden, in einer eigenen Szene, als 2D Spiel umgesetzt. Die Kamera einer Minigame Szene rendert dabei auf eine Render Texture (`Materials/2DTexture`), welche dann im UI gezeigt wird.
 
 ## Event System
-Um direkte Kopplung zwischen Szenen und verschiedensten Systemen zu meiden, wird ein Event-System basierend auf `ScriptableObject`s verwenden. Angelehnt am Unity Open Project 1 ([Video](https://www.youtube.com/watch?v=WLDgtRNK2VE), [Repo](https://github.com/UnityTechnologies/open-project-1/tree/devlogs/2-scriptable-objects)).
-Dafür werden Eventchannel in `Assets/Scripts/Events/Channels` implementiert, und können dann für spezifische Events als Asset instantiiert werden.
+[Siehe detailierte Event-System Beschreibung](/Event-System)
 
 Zum Beispiel: `VoidEventChannelSO` implementiert einen Eventchannel für Events ohne Parameter. Eine instantiierung davon ist `Assets/Events/MinigameUIExitEvent_Channel`. Das Minigame UI feuert ein Event in diesem Channel, wenn der 'X' Button geklickt wird.  
 Ein anderes System, zum Beispiel der `MinigameSceneLoader` kann dann mit einem `VoidEventListener` Komponent auf den `MinigameUIExitEvent_Channel` hören, und darauf reagieren. In diesem Fall damit, dass er die geladene Minigame Szene entlädt.
