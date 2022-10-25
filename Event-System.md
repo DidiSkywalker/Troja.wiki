@@ -3,7 +3,7 @@ Um die Anforderungen für Minigames zu erfüllen und direkte Kopplung zwischen S
 Dafür werden Eventchannel in `Assets/Scripts/Events/Channels` implementiert, und können dann für spezifische Events als Asset instantiiert werden.
 
 ## Eventchannel
-Eventchannel bieten eine Möglichkeit Events für bestimmte Datentypen zu propagieren. Ein generisch implementierter Channel für Events einer bestimmten Art (z.B. String-Events, Void-Events, etc.) kann, als ScriptableObject, instantiiert werden und somit den Eventchannel für ein bestimmtes Event bilden (z.B. der `MinigameSuccessEvent_Channel` als konkrete Instanz des `MinigameEventChannel`).  
+Eventchannel bieten eine Möglichkeit Events für bestimmte Datentypen zu propagieren. Ein generisch implementierter Channel für Events einer bestimmten Art (z.B. String-Events, Void-Events, etc.) kann, als ScriptableObject, instantiiert werden und somit den Eventchannel für ein bestimmtes Event bilden (z.B. der `MinigameSuccessEvent_Channel` als konkrete Instanz des `MinigameEventChannelSO`).  
 Diese ScriptableObject-Instanzen können dann an GameObjects gegeben werden, um Events auf diesem Channel zu feuern.
 Für die andere Richtung wird für jeden Channel ein Listener implementiert, der direkt an das hörende GameObject angehängt wird, und eine bestimmt Methode aufruft, sobald ein Event gefeuert wird.  
 In der Umsetzung sehen alle Channel und Listener dann sehr ähnlich aus, mit dem Unterschied in den Parametern.  
@@ -111,7 +111,24 @@ Als Komponent auf einem GameObject registriert und entregistriert er einen Liste
 Events sind Geschehnisse im Spiel, die durch EventChannel propagiert werden. Einige Beispiele:
 
 ### Aus dem Hauptmenu ein Level starten.
-Die Bücher im Bücherregal unseres Hauptmenus beitzen ein Skript, das, wenn es geklickt wird, ein Event im `LoadLevelEventChannel` mit der Szene des gewünschten Levels feurt.  
+Die Bücher im Bücherregal unseres Hauptmenus beitzen ein Skript `Book`, das, wenn es geklickt wird, ein Event im `LoadLevelEventChannel` mit der Szene des gewünschten Levels feurt. Die Levelszene und der Eventchannel werden dem GameObject als `public` Variablen über den Inspektor zugeweisen.  
+```cs
+
+    public class Book : MonoBehaviour
+    {
+        public SceneReference levelScene;
+        public SceneEventChannelSO loadLevelEventChannel;
+        ...
+        private void OnMouseOver()
+        {
+            if (Input.GetMouseButtonDown(0) && !levelScene.IsEmpty)
+            {
+                loadLevelEventChannel.RaiseEvent(levelScene);
+            }
+        }
+        ...
+    }
+```
 Der SceneLoader in der BaseScene hört auf diesen Channel, und weiß dann, dass er das Hauptmenu entladen und das im Event übergebene Level laden muss.  
 Der Vorteil der losen Kopplung zeigt sich hier darin, dass das Buch keine Szenen laden muss, sondern nur sagen muss, es hätte jetzt gerne diese Szene. Dadurch kann die Logik für Szenen-Management in einem dedizierten Skript stattfinden.
 ![](Images/start-level-example.png)

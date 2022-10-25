@@ -26,8 +26,8 @@ Troja
 ...
 ```
 ### Mehr Informationen zu:
-- [Clippy](/Clippy)
-- [Minigames](/Minigame-Architektur)
-- [Szenen](/Szenen)
-- [Event-System](/Event-System)
-- [Aufbau-Spiel Funktionalität](/Aufbau-Funktionalität)
+- [Clippy](Clippy)
+- [Minigames](Minigame-Architektur)
+- [Szenen](Szenen)
+- [Event-System](Event-System)
+- [Aufbau-Spiel Funktionalität](Aufbau-Funktionalität)
