@@ -28,9 +28,3 @@ Troja
 └─UIElementsSchema
 ...
 ```
-### [Architektur](Architektur)
-### [Event-System](Event-System)
-### [Minigames](Minigames)
-### [Clippy](Clippy)
-### [Aufbau-Spiel Funktionalität](Aufbau-Funktionalität)
-### [Textadventure](Textadventure)
