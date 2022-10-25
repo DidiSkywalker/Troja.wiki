@@ -58,7 +58,7 @@ Hier muss der Spieler ein Puzzel lösen, in dem Bilder von Artefakten in Blöcke
 ### QuizMinigame
 Hier muss der Spieler Fragen zu Troja beantworten. Sehr ähnlich wie in unserem Textadventure, nur dass es klickbare Antwortmöglichkeiten statt einem Freitextfeld gibt.  
 Die Fragen sind in JSON Dateien in `Assets/TextAssets` abgelegt und werden über die `MinigameParams` übergeben. Die Struktur der Dateien sieht so aus:  
-```json
+```jsonc
 {
   "questions": [
     {
