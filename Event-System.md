@@ -1,5 +1,4 @@
-# Event-System
-Um die Anforderungen für Minigames zu erfüllen und direkte Kopplung zwischen Szenen bestmöglich zu vermeiden, haben wir ein Event-System basierend auf `ScriptableObject`s verwendet. Angelehnt am Unity Open Project 1 ([Video](https://www.youtube.com/watch?v=WLDgtRNK2VE), [Repo](https://github.com/UnityTechnologies/open-project-1/tree/devlogs/2-scriptable-objects)).
+Um die Anforderungen für Minigames und unsere Architektur zu erfüllen und direkte Kopplung zwischen Szenen bestmöglich zu vermeiden, haben wir ein Event-System basierend auf `ScriptableObject`s verwendet. Angelehnt am Unity Open Project 1 ([Video](https://www.youtube.com/watch?v=WLDgtRNK2VE), [Repo](https://github.com/UnityTechnologies/open-project-1/tree/devlogs/2-scriptable-objects)).
 Dafür werden Eventchannel in `Assets/Scripts/Events/Channels` implementiert, und können dann für spezifische Events als Asset instantiiert werden.
 
 ## Eventchannel
@@ -104,8 +103,8 @@ namespace Events
     }
 }
 ```
-Als Komponent auf einem GameObject registriert und entregistriert er einen Listener auf den `MinigameEventChannelSO`. Das SceneLoader GameObject, zum Beispiel, hat dann mehrere `MinigameEventListener` um auf verschiedene spezifische Channel zu reagieren:
-![](Images/scene-loader-listener.png)
+Als Komponent auf einem GameObject registriert und entregistriert er einen Listener auf den `MinigameEventChannelSO`. Das SceneLoader GameObject, zum Beispiel, hat dann mehrere `MinigameEventListener` um auf verschiedene spezifische Channel zu reagieren:  
+![Screenshot des SceneLoader Inspektors zeigt seine Eventlistener](Images/scene-loader-listener.png)
 
 ## Events
 Events sind Geschehnisse im Spiel, die durch EventChannel propagiert werden. Einige Beispiele:
@@ -130,5 +129,5 @@ Die Bücher im Bücherregal unseres Hauptmenus beitzen ein Skript `Book`, das, w
     }
 ```
 Der SceneLoader in der BaseScene hört auf diesen Channel, und weiß dann, dass er das Hauptmenu entladen und das im Event übergebene Level laden muss.  
-Der Vorteil der losen Kopplung zeigt sich hier darin, dass das Buch keine Szenen laden muss, sondern nur sagen muss, es hätte jetzt gerne diese Szene. Dadurch kann die Logik für Szenen-Management in einem dedizierten Skript stattfinden.
-![](Images/start-level-example.png)
+Der Vorteil der losen Kopplung zeigt sich hier darin, dass das Buch keine Szenen laden muss, sondern nur sagen muss, es hätte jetzt gerne diese Szene. Dadurch kann die Logik für Szenen-Management in einem dedizierten Skript stattfinden.  
+![Diagramm wie ein Buch im Hauptmenu mit dem SceneLoader kommuniziert.](Images/start-level-example.png)

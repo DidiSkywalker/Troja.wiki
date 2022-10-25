@@ -7,8 +7,11 @@ Hier bedindet sich die technische Dokumentation zum Troja-Projekt.
 Troja
 └─.idea
 └─Assets # Beinhaltet von uns erstelten Code etc.
+│ └─Book # Artefaktbuch
+│ └─Buildings # Gebäudemodels
 │ └─Clippy # GameObject, Bilder, Animationen etc. für Clippy
 │ └─Images # Icons
+│ └─MainMenu # Hauptmenu
 │ └─Materials # Materialien um Objecte zu texturieren
 │ └─MiniGames # Code und GameObjects für Minigames
 │ └─Resources # Mehr Materialien
@@ -25,9 +28,8 @@ Troja
 └─UIElementsSchema
 ...
 ```
-### Mehr Informationen zu:
-- [Clippy](Clippy)
-- [Minigames](Minigame-Architektur)
-- [Szenen](Szenen)
-- [Event-System](Event-System)
-- [Aufbau-Spiel Funktionalität](Aufbau-Funktionalität)
+### [Architektur](Architektur)
+### [Event-System](Event-System)
+### [Minigames](Minigames)
+### [Clippy](Clippy)
+### [Aufbau-Spiel Funktionalität](Aufbau-Funktionalität)

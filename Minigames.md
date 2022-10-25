@@ -1,13 +1,16 @@
-# Minigame Architektur
+# TODO
+Text hier ist outdated.
 
 ## Anforderungen
 Minigames sollen archäologische Ausgrabungen simulieren, um vom Grundriss eines Gebäudes/Distrikts, eine Rekonstruktion wieder aufzubauen.
 Es sollen verschiedene Minigames möglich sein, pro Gebäude/Distrikt spezifisch wählbar. Die Minigames sollen in einem Overlay UI angezeigt und gespielt werden. Nach erfolgreichem Abschließen, soll sich ein Artefakt freischalten, das Tagebuch dazu öffnen, und das Gebäude wieder aufbauen.
 
-## Minigames
+## Lifecycle
+
+## Umsetzung
 Minigames werden, in einer eigenen Szene, als 2D Spiel umgesetzt. Die Kamera einer Minigame Szene rendert dabei auf eine Render Texture (`Materials/2DTexture`), welche dann im UI gezeigt wird.
 
-## Event System
+### Event System
 [Siehe detailierte Event-System Beschreibung](Event-System)
 
 Zum Beispiel: `VoidEventChannelSO` implementiert einen Eventchannel für Events ohne Parameter. Eine instantiierung davon ist `Assets/Events/MinigameUIExitEvent_Channel`. Das Minigame UI feuert ein Event in diesem Channel, wenn der 'X' Button geklickt wird.  
@@ -24,3 +27,9 @@ Ein anderes System, zum Beispiel der `MinigameSceneLoader` kann dann mit einem `
 ## Ein neues Minigame entwickeln
 Um ein neues Minigame zu erstellen, kann man das Szenen Template `Assets/MiniGames/MinigameScene.scenetemplate` verwenden. Diese Szene speichert man dann in einem Ordner unter `Assets/MiniGames/<neuer Minigame Ordner>` ab. Darin kann man nun das gewünsche Spiel entwickeln.
 Um einen Container für sonstige Infos, die Minigames in Zukunft eventuell halten müssen, zu bieten, muss noch eine `MinigameSO` Instanz generiert werden (ebenfalls im selben Ordner um alles beisammen zu halten). Das passiert über Rechtsklick im Asset Browser `Create > Minigames > Minigame`. Ins SO Asset die Referenz zur Szene ziehen, einen Namen geben und eventuelle sonstige Daten ausfüllen. Dieses SO Asset kann dann verwendet werden, um das Minigame über das `LaunchMinigameEvent` zu starten.
+
+## Umgesetzte Minigames
+1. SpacebarMinigame
+2. BrushMinigame
+3. SlidingBlocksMinigame
+4. QuizMinigame
