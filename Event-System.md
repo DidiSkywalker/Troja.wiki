@@ -3,7 +3,7 @@ Dafür werden Eventchannel in `Assets/Scripts/Events/Channels` implementiert, un
 
 ## Eventchannel
 Eventchannel bieten eine Möglichkeit Events für bestimmte Datentypen zu propagieren. Ein generisch implementierter Channel für Events einer bestimmten Art (z.B. String-Events, Void-Events, etc.) kann, als ScriptableObject, instantiiert werden und somit den Eventchannel für ein bestimmtes Event bilden (z.B. der `MinigameSuccessEvent_Channel` als konkrete Instanz des `MinigameEventChannelSO`).  
-Diese ScriptableObject-Instanzen können dann an GameObjects gegeben werden, um Events auf diesem Channel zu feuern.
+Diese ScriptableObject-Instanzen liegen in `Assets/ScriptableObjects/Events` können dann an GameObjects gegeben werden, um Events auf diesem Channel zu feuern.
 Für die andere Richtung wird für jeden Channel ein Listener implementiert, der direkt an das hörende GameObject angehängt wird, und eine bestimmt Methode aufruft, sobald ein Event gefeuert wird.  
 In der Umsetzung sehen alle Channel und Listener dann sehr ähnlich aus, mit dem Unterschied in den Parametern.  
 Zum Beispiel `VoidEventChannelSO`. Dieser Channel ist für Events ohne Parameter.
