@@ -1,7 +1,5 @@
 Hier bedindet sich die technische Dokumentation zum Troja-Projekt.
 
-# Überblick
-
 ## Dateistruktur im Repository
 ```python
 Troja
