@@ -48,9 +48,9 @@ Unser Hauptmenu zeigt ein Bücherregal mit Büchern die unsere Level Troia I-IX 
 
 ### Levelszene
 In der Levelszene sieht man das ruinierte Troia. Die Aufgabe ist nun, es wieder aufzubauen. Dafür kann man auf die Gebäuderuinen klicken und ein Minispiel spielen. Schafft man es, baut sich das Gebäude wieder auf.  
-Hierfür enthält die Levelszene ein [DontDestroyOnLoad](https://docs.unity3d.com/ScriptReference/Object.DontDestroyOnLoad.html) GameObject auf welchem das [`CityState`](https://github.com/DidiSkywalker/Troja/blob/master/Assets/Scripts/CityState.cs) Skript den aktuellen Zustand des Levels speichert. Hier ist zum Beispiel definiert für welche Gebäudegruppen welches Minispiel gespielt wird:  
+Wird ein Minispiel gestartet ersetzte diese Szene die Levelszene *komplett*. Deshalb enthält die Levelszene ein [DontDestroyOnLoad](https://docs.unity3d.com/ScriptReference/Object.DontDestroyOnLoad.html) GameObject auf welchem das [`CityState`](https://github.com/DidiSkywalker/Troja/blob/master/Assets/Scripts/CityState.cs) Skript den aktuellen Zustand des Levels speichert. Dieses GameObject bleibt erhalten wenn die Levelszene zerstört und wieder geladen wird. Hier ist zum Beispiel definiert für welche Gebäudegruppen welches Minispiel gespielt wird:  
 ![Screenshot des CityState Inspektors zeigt wie Gebäudegruppen Minispiele und ihre Parameter zugewiesen werden.](Images/building-groups.png)  
-Die Gebäude besitzen ein [`Building`](https://github.com/DidiSkywalker/Troja/blob/master/Assets/Scripts/Building.cs) Skript, welches sie einer Gebäudegruppe zuweist und wenn geklickt den `CityState` das entsprechende Minispiel starten lässt.
+Die Gebäude besitzen ein [`Building`](https://github.com/DidiSkywalker/Troja/blob/master/Assets/Scripts/Building.cs) Skript, welches sie einer Gebäudegruppe zuweist und wenn geklickt den `CityState` das entsprechende Minispiel starten lässt. 
 
 ### Minigameszene
 Wird ein Minispiel gestartet, ersetzt die Minigameszene die Levelszene. Minigames sind dann frei wie sie Zustand halten und generell funktionieren während sie aktiv sind. Wenn sie fertig gespielt sind, werfen sie ein Event im `MinigameSuccessEvent_Channel`, wodurch der SceneLoader die Szenen wieder wechselt.

@@ -4,7 +4,7 @@ Minigames sind der Hauptteil unserer Gameplayloop.
 Minigames sollen archäologische Ausgrabungen simulieren, um vom Grundriss eines Gebäudes/Distrikts, eine Rekonstruktion wieder aufzubauen.
 Es sollen verschiedene Minigames möglich sein, pro Gebäude/Distrikt spezifisch wählbar. Die Minigames sollen in einem Overlay UI angezeigt und gespielt werden. Nach erfolgreichem Abschließen, soll sich ein Artefakt freischalten, das Tagebuch dazu öffnen, und das Gebäude wieder aufbauen.
 
-*Diese Anforderungen konnten wir nicht ganz genau umsetzen. Statt einem UI das über der Levelszene liegt, ersetzt die Minigameszene die Levelszene einfach. [Hier](Architektur) genauer beschrieben*
+*Diese Anforderungen konnten wir nicht ganz genau umsetzen. Statt einem UI das über der Levelszene liegt, ersetzt die Minigameszene die Levelszene einfach. [Hier](Architektur) genauer beschrieben*.
 
 ## Umsetzung
 Minigames werden in einem eigenen Ordner in `Assets/MiniGames` umgesetzt. Dabei benötigt jedes Minigame die folgenden Dinge:

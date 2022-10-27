@@ -4,7 +4,7 @@ Hier bedindet sich die technische Dokumentation zum Troja-Projekt.
 ```python
 Troja
 └─.idea
-└─Assets # Beinhaltet von uns erstelten Code etc.
+└─Assets # Beinhaltet von uns erstellten Code etc.
 │ └─Book # Artefaktbuch
 │ └─Buildings # Gebäudemodels
 │ └─Clippy # GameObject, Bilder, Animationen etc. für Clippy
