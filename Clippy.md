@@ -1,6 +1,6 @@
 ![grafik](https://user-images.githubusercontent.com/51510457/198897693-5d55faaa-62cf-4a47-8550-9cd1c924b5ff.png)
 
-Unser Clippy soll den Spieler durch das Spiel führen. Dazu wird ein adaptives `GameObject `eingeführt.
+Unser Clippy soll den Spieler durch das Spiel führen. Dazu wird ein adaptives `GameObject` eingeführt.
 
 Clippy kommuniziert mit den anderen Systemen via [EventChannels](https://github.com/DidiSkywalker/Troja/wiki/Event-System).
 
@@ -54,7 +54,7 @@ Alle Handlungen die Clippy ausführt werden durche eine der vier Aktivitätsfunk
 
 ### clippySingleSays
 
-Lässt Clippy eine einzelnen String in der [Speech bubble](https://github.com/DidiSkywalker/Troja/wiki/Clippy#speech_bubble) anzeigen und aktiviert die notwenige [Animation](https://github.com/DidiSkywalker/Troja/wiki/Clippy#animationen).
+Lässt Clippy eine einzelnen String in der [Speech bubble](https://github.com/DidiSkywalker/Troja/wiki/Clippy#speech-bubble) anzeigen und aktiviert die notwenige [Animation](https://github.com/DidiSkywalker/Troja/wiki/Clippy#animationen).
 
 ![grafik](https://user-images.githubusercontent.com/51510457/198897044-cf71b101-99fc-4978-8105-59ae04a0fc4e.png)
 
