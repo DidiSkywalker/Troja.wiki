@@ -1,1 +1,2 @@
-TODO
+Das Bücherregal mit den Simulationen wurde in Blender erstellt. Die Nummerierung der Buchrücken gibt die Levelauswahl vor. Nach dem Auswählen des zu spielenden Levels taucht man in das Buch ein, um das Level zu spielen.
+Die Anzahl an Level repräsentieren die verschiedenen Schichten von Troia.
